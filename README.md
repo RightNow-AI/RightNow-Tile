@@ -31,7 +31,7 @@
 
 **RightNow Tile** is a production-grade transpiler that converts traditional CUDA SIMT (Single Instruction, Multiple Threads) kernels into [cuTile](https://docs.nvidia.com/cuda/cutile-python/) Python code — NVIDIA's new tile-based programming model optimized for **Blackwell GPUs** (compute capability 10.x+).
 
-Part of the [RightNow AI](https://rightnowai.co) ecosystem — a code editor built for GPU kernel development.
+Part of [RightNow AI](https://rightnowai.co), a YC-backed GPU research lab.
 
 <br>
 
@@ -484,7 +484,7 @@ This project is licensed under the **MIT License** — see the [LICENSE](LICENSE
 ## Links
 
 <p align="center">
-  <a href="https://rightnowai.co"><strong>RightNow AI</strong></a> · GPU Kernel Code Editor<br><br>
+  <a href="https://rightnowai.co"><strong>RightNow AI</strong></a><br><br>
   <a href="https://tile.rightnowai.co">Live Demo</a> •
   <a href="https://docs.nvidia.com/cuda/cutile-python/">cuTile Docs</a> •
   <a href="https://discord.gg/sSJqgNnq6X">Discord</a> •
