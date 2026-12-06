@@ -223,7 +223,7 @@ def launch_vector_add(a, b, c):
     n = a.shape[0]
     grid = (ct.cdiv(n, TILE_SIZE), 1, 1)
     stream = cupy.cuda.get_current_stream()
-    ct.launch(stream, grid, vector_add, (a, b, c, TILE_SIZE))
+    ct.launch(stream, grid, vector_add, (a, b, c, n, TILE_SIZE))
 ```
 
 ### Flash Attention Example
