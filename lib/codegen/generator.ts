@@ -391,6 +391,18 @@ def launch_${ir.name}(${inputName}, ${outputName}=None):
 
     const firstPointer = pointerParams[0]?.cuTileName || 'a';
 
+    // The launch tuple must match the kernel signature: pointers, constants, then tile_size.
+    // The launcher computes n from the first array, so only the other constants are its arguments.
+    const launcherParams = [
+      ...pointerParams.map(p => p.cuTileName),
+      ...constantParams.filter(p => p.cuTileName !== 'n').map(p => p.cuTileName),
+    ];
+    const launchArgs = [
+      ...pointerParams.map(p => p.cuTileName),
+      ...constantParams.map(p => p.cuTileName),
+      'TILE_SIZE',
+    ];
+
     return `import cuda_tile as ct
 import cupy
 
@@ -415,12 +427,12 @@ ${opLines}
 ${storeLines}
 
 
-def launch_${ir.name}(${pointerParams.map(p => p.cuTileName).join(', ')}):
+def launch_${ir.name}(${launcherParams.join(', ')}):
     """Launch the ${ir.name} kernel"""
     n = ${firstPointer}.shape[0]
     grid = (ct.cdiv(n, TILE_SIZE), 1, 1)
     stream = cupy.cuda.get_current_stream()
-    ct.launch(stream, grid, ${ir.name}, (${[...pointerParams.map(p => p.cuTileName), 'TILE_SIZE'].join(', ')}))`;
+    ct.launch(stream, grid, ${ir.name}, (${launchArgs.join(', ')}))`;
   }
 
   private generateGEMM(ir: KernelIR): string {
